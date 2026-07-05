@@ -1,20 +1,19 @@
-# Use an official, stable Python 3.10 image
+# Force Python 3.10
 FROM python:3.10-slim
 
-# Set the working directory
+# Set working directory
 WORKDIR /app
 
-# Copy the requirements file
+# Install dependencies (Forcing sentence-transformers first to bypass cache issues)
 COPY requirements.txt .
-
-# Install dependencies
+RUN pip install --no-cache-dir sentence-transformers
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the application code
+# Copy app code
 COPY . .
 
-# Expose the port Render uses
+# Expose port
 EXPOSE 8000
 
-# Run the application
+# Run app
 CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
