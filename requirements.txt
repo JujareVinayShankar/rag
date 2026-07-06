@@ -3,10 +3,9 @@ uvicorn
 pymupdf
 langchain
 langchain-groq
-langchain-huggingface
 langchain-community
 langchain-text-splitters
 faiss-cpu
 python-multipart
 numpy
-sentence-transformers
+fastembed

@@ -7,7 +7,7 @@ from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from langchain_groq import ChatGroq
-from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_community.embeddings import FastEmbedEmbeddings
 from langchain_community.vectorstores import FAISS
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
@@ -23,8 +23,8 @@ app.add_middleware(
 )
 
 
-print("Loading free HuggingFace embedding model...")
-embedding_model = HuggingFaceEmbeddings(model_name="all-MiniLM-L6-v2")
+print("Loading lightweight FastEmbed embedding model...")
+embedding_model = FastEmbedEmbeddings(model_name="BAAI/bge-small-en-v1.5")
 print("Embedding model loaded successfully!")
 
 sessions = {}
